@@ -45,7 +45,7 @@ function Sidebar() {
           <img
             src="/logo.png"
             alt="InterviewPhodo"
-            className="h-9 w-auto object-contain brightness-0 invert opacity-95 group-hover:opacity-100 transition-opacity"
+            className="h-24 w-auto object-contain brightness-0 invert opacity-95 group-hover:opacity-100 transition-opacity"
           />
         </Link>
       </div>

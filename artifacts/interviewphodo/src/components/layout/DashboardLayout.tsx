@@ -40,7 +40,7 @@ function Sidebar() {
       style={{ background: "linear-gradient(180deg,#0f2460 0%,#1a3a8a 40%,#0b6b6b 80%,#065f46 100%)" }}
     >
       {/* Logo */}
-      <div className="px-5 pt-6 pb-4">
+      <div className="px-5 pt-3 pb-1">
         <Link href="/dashboard" className="flex items-center gap-2.5 group">
           <img
             src="/logo.png"
@@ -51,7 +51,7 @@ function Sidebar() {
       </div>
 
       {/* Divider */}
-      <div className="mx-5 h-px bg-white/10 mb-3" />
+      <div className="mx-5 h-px bg-white/10 mb-2" />
 
       {/* Nav */}
       <nav className="flex-1 px-3 space-y-0.5">

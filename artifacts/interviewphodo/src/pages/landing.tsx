@@ -4,7 +4,8 @@ import { Link } from "wouter";
 import {
   ArrowRight, Mic, BarChart3, Sparkles, CheckCircle2,
   Star, ChevronRight, Zap, Shield, Trophy, Play,
-  TrendingUp, MessageSquare, Clock, Video, Eye, Brain, Layers, Activity
+  TrendingUp, MessageSquare, Clock, Video, Eye, Brain, Layers, Activity,
+  Building2, RefreshCw, Globe
 } from "lucide-react";
 
 /* ─── smooth-scroll nav helper ───────────────────────────── */
@@ -261,6 +262,64 @@ const PLANS = [
     cta:"Best Value", highlight:false,
   },
 ];
+
+/* ─── unique differentiators ─────────────────────────────── */
+const UNIQUE_FEATURES = [
+  {
+    icon: Building2,
+    badge: null, badgeColor: "",
+    title: "Built for Indian placement drives",
+    desc: "TCS bond questions, Wipro relocation traps, Zoho puzzle rounds — real questions Indian interviewers ask that no global platform knows about.",
+  },
+  {
+    icon: Video,
+    badge: null, badgeColor: "",
+    title: "Real video call, not a chatbot",
+    desc: "A talking AI interviewer face on screen. Your camera on. Feels like an actual TCS video interview — not a text Q&A box like every competitor.",
+  },
+  {
+    icon: Brain,
+    badge: null, badgeColor: "",
+    title: "Remembers your past interviews",
+    desc: "Session 4 is completely different from session 1. The AI tracks what you were asked, your recurring mistakes, and your weak areas — and challenges you harder each time.",
+  },
+  {
+    icon: Layers,
+    badge: "AI-powered", badgeColor: "#3b6fd4",
+    title: "Structured like a real interview",
+    desc: "7-phase flow: Intro → Resume → Technical → Behavioral → HR Round → Your Questions → Detailed Report. Exactly the structure real placement interviews follow.",
+  },
+  {
+    icon: Activity,
+    badge: "Only us", badgeColor: "#ef4444",
+    title: "Live posture coaching",
+    desc: "Camera detects slouching and wandering eye contact in real-time. Gets flagged on screen during the interview — just like a real interviewer would notice.",
+  },
+  {
+    icon: Mic,
+    badge: "Only us", badgeColor: "#ef4444",
+    title: "Live speech analysis",
+    desc: "Counts \"um\", \"basically\", \"you know\" in real-time on screen. Tracks your words per minute. Tells you exactly how many filler words you used and how to cut them.",
+  },
+  {
+    icon: Shield,
+    badge: "India-only", badgeColor: "#d97706",
+    title: "HR trap question training",
+    desc: "\"Are you okay with the 2-year bond?\" and \"What is your expected CTC?\" are questions students always get wrong. We ask them, then coach you on the right answer.",
+  },
+  {
+    icon: RefreshCw,
+    badge: "AI-powered", badgeColor: "#3b6fd4",
+    title: "Never repeats a question",
+    desc: "Questions are generated fresh every session from hundreds of topic areas — not read from a fixed list. Session 10 feels completely different from session 1.",
+  },
+  {
+    icon: Globe,
+    badge: "Free to start", badgeColor: "#10b981",
+    title: "No app download needed",
+    desc: "Open the link, allow camera and mic, start your mock interview in 30 seconds. Works entirely in your browser — no install, no account setup friction.",
+  },
+] as const;
 
 /* ─── MAIN PAGE ──────────────────────────────────────────── */
 export default function LandingPage() {
@@ -607,6 +666,66 @@ export default function LandingPage() {
                 </motion.div>
               );
             })}
+          </div>
+        </div>
+      </section>
+
+      {/* ── UNIQUE DIFFERENTIATORS ── */}
+      <section id="why-us" className="py-24 px-6" style={{ background: "linear-gradient(180deg,#0f172a 0%,#1a2744 50%,#0f172a 100%)" }}>
+        <div className="max-w-7xl mx-auto">
+          <div className="text-center mb-14">
+            <motion.div initial={{ opacity:0, y:12 }} whileInView={{ opacity:1, y:0 }} viewport={{ once:true }}
+              className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-bold mb-4 border"
+              style={{ background:"rgba(59,111,212,0.15)", borderColor:"rgba(59,111,212,0.4)", color:"#93c5fd" }}>
+              <Sparkles className="w-3.5 h-3.5" />
+              No other platform offers all of this
+            </motion.div>
+            <motion.h2 initial={{ opacity:0, y:20 }} whileInView={{ opacity:1, y:0 }} viewport={{ once:true }} transition={{ delay:0.1 }}
+              className="text-4xl md:text-5xl font-black text-white mb-3">
+              What makes us{" "}
+              <span className="bg-clip-text text-transparent"
+                style={{ backgroundImage:"linear-gradient(135deg,#60a5fa,#34d399)" }}>
+                truly different
+              </span>
+            </motion.h2>
+            <motion.p initial={{ opacity:0 }} whileInView={{ opacity:1 }} viewport={{ once:true }} transition={{ delay:0.2 }}
+              className="text-slate-400 max-w-xl mx-auto text-base">
+              Built from scratch for Indian campus placements — with features no global tool thought to build.
+            </motion.p>
+          </div>
+
+          <div className="grid md:grid-cols-3 gap-4">
+            {UNIQUE_FEATURES.map((f, i) => (
+              <motion.div key={i}
+                initial={{ opacity:0, y:28 }} whileInView={{ opacity:1, y:0 }}
+                viewport={{ once:true }} transition={{ delay: i * 0.07 }}
+                className="group relative rounded-2xl border p-6 hover:-translate-y-1 transition-all duration-300 cursor-default"
+                style={{ background:"rgba(255,255,255,0.04)", borderColor:"rgba(255,255,255,0.08)" }}
+              >
+                {/* Badge */}
+                {f.badge && (
+                  <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold mb-4"
+                    style={{ background:`${f.badgeColor}25`, color: f.badgeColor, border:`1px solid ${f.badgeColor}40` }}>
+                    {f.badge}
+                  </div>
+                )}
+                {!f.badge && <div className="h-7 mb-4" />}
+
+                {/* Icon */}
+                <div className="w-10 h-10 rounded-xl flex items-center justify-center mb-4"
+                  style={{ background:"rgba(255,255,255,0.08)" }}>
+                  <f.icon className="w-5 h-5 text-slate-300" />
+                </div>
+
+                {/* Content */}
+                <h3 className="text-base font-black text-white mb-2 leading-snug">{f.title}</h3>
+                <p className="text-slate-400 text-sm leading-relaxed">{f.desc}</p>
+
+                {/* Hover border glow */}
+                <div className="absolute inset-0 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none"
+                  style={{ boxShadow:"inset 0 0 0 1px rgba(99,179,237,0.25)" }} />
+              </motion.div>
+            ))}
           </div>
         </div>
       </section>

@@ -1,0 +1,10 @@
+User-agent: *
+Allow: /
+Disallow: /dashboard
+Disallow: /practice
+Disallow: /interview/
+Disallow: /report/
+Disallow: /progress
+
+# Sitemap
+Sitemap: https://interviewphodo.replit.app/sitemap.xml

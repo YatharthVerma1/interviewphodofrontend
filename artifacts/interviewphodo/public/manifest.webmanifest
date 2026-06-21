@@ -1,0 +1,27 @@
+{
+  "name": "InterviewPhodo — AI Mock Interviews for BTech Placement",
+  "short_name": "InterviewPhodo",
+  "description": "AI-powered mock interviews for Indian BTech students. Practice for TCS, Infosys, Wipro, Zoho and more with real-time AI feedback.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#2563eb",
+  "lang": "en-IN",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "categories": ["education", "productivity"],
+  "screenshots": [
+    {
+      "src": "/opengraph.jpg",
+      "sizes": "1200x630",
+      "type": "image/jpeg",
+      "label": "InterviewPhodo AI Mock Interview Platform"
+    }
+  ]
+}

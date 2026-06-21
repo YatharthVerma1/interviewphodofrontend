@@ -4,7 +4,7 @@ import { Link } from "wouter";
 import {
   ArrowRight, Mic, BarChart3, Sparkles, CheckCircle2,
   Star, ChevronRight, Zap, Shield, Trophy, Play,
-  TrendingUp, MessageSquare, Clock, Video, Eye, Brain, Layers
+  TrendingUp, MessageSquare, Clock, Video, Eye, Brain, Layers, Activity
 } from "lucide-react";
 
 /* ─── smooth-scroll nav helper ───────────────────────────── */
@@ -198,14 +198,14 @@ const FEATURES = [
     color: "blue",
     title: "Video AI Agent Interview",
     desc: "Unlike voice-only platforms, InterviewPhodo puts an AI video agent face-to-face with you — so you practice eye contact, body language, and live presence, not just your words.",
-    points: ["AI face visible on-screen like a real interviewer","Eye-contact tracking & score","Realistic pressure: camera-on, real-time"],
+    points: ["AI face visible on-screen like a real interviewer","Eye-contact tracking & score","Posture detection & body language scoring","Realistic pressure: camera-on, real-time"],
   },
   {
     icon: BarChart3,
     color: "emerald",
     title: "7-Dimension Score Report",
     desc: "Every answer scored on technical accuracy, communication clarity, pace (WPM), filler words, eye contact, confidence, and structure — instantly after each turn.",
-    points: ["Turn-by-turn breakdown","Filler word detection","WPM & eye-contact analytics"],
+    points: ["Turn-by-turn breakdown","Filler word detection","WPM, eye-contact & posture analytics"],
   },
   {
     icon: Trophy,
@@ -252,7 +252,7 @@ const PLANS = [
   },
   {
     name:"Pro", price:"₹299", sub:"per month",
-    features:["Unlimited video mock interviews","All 8 companies + 6 rounds","Eye-contact & body language scoring","Progress tracker & charts","Resume upload & analysis","Priority support"],
+    features:["Unlimited video mock interviews","All 8 companies + 6 rounds","Eye-contact & posture detection scoring","Progress tracker & charts","Resume upload & analysis","Priority support"],
     cta:"Get Pro", highlight:true, badge:"Most Popular",
   },
   {
@@ -506,9 +506,10 @@ export default function LandingPage() {
               <div className="space-y-4">
                 {[
                   { icon:Eye,         color:"#3b6fd4", title:"Eye-contact tracking",     body:"Real-time detection of where you're looking — scored after every turn." },
-                  { icon:Brain,       color:"#10b981", title:"Facial composure scoring", body:"AI reads confidence cues from your on-screen presence." },
-                  { icon:Mic,         color:"#8b5cf6", title:"Speech + video combined",  body:"Pace, fillers, clarity — all in one session, like the real thing." },
-                  { icon:Layers,      color:"#f59e0b", title:"Multi-persona panel mode", body:"Simulate a panel of 3 AI interviewers at once for advanced rounds." },
+                  { icon:Activity,    color:"#10b981", title:"Posture Detection",         body:"AI monitors your seated posture and flags slouching or unnatural positions — critical for video interviews." },
+                  { icon:Brain,       color:"#8b5cf6", title:"Facial composure scoring", body:"AI reads confidence cues from your on-screen presence." },
+                  { icon:Mic,         color:"#f59e0b", title:"Speech + video combined",  body:"Pace, fillers, clarity — all in one session, like the real thing." },
+                  { icon:Layers,      color:"#ef4444", title:"Multi-persona panel mode", body:"Simulate a panel of 3 AI interviewers at once for advanced rounds." },
                 ].map((item,i)=>(
                   <motion.div key={i} initial={{opacity:0,x:-20}} whileInView={{opacity:1,x:0}}
                     viewport={{once:true}} transition={{delay:i*0.1}}
@@ -539,6 +540,7 @@ export default function LandingPage() {
                 {[
                   ["AI video agent face","✗","✓"],
                   ["Eye-contact scoring","✗","✓"],
+                  ["Posture detection","✗","✓"],
                   ["Real-time score","Partial","✓"],
                   ["Per-turn feedback","✗","✓"],
                   ["Company-specific rounds","✗","✓"],

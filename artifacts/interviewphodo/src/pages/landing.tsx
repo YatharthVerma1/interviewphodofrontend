@@ -321,7 +321,7 @@ export default function LandingPage() {
         }`}
       >
         <div className="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
-          <Link href="/">
+          <Link href="/" onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}>
             <img src="/logo.png" alt="InterviewPhodo" className="h-20 w-auto object-contain cursor-pointer hover:opacity-90 transition-opacity" />
           </Link>
           <div className="hidden md:flex items-center gap-8 text-sm font-semibold text-slate-500">
@@ -793,8 +793,8 @@ export default function LandingPage() {
       {/* ── FOOTER ── */}
       <footer className="py-12 px-6 border-t border-slate-100">
         <div className="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-4">
-          <Link href="/">
-            <img src="/logo.png" alt="InterviewPhodo" className="h-9 w-auto object-contain cursor-pointer hover:opacity-80 transition-opacity" />
+          <Link href="/" onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}>
+            <img src="/logo.png" alt="InterviewPhodo" className="h-18 w-auto object-contain cursor-pointer hover:opacity-80 transition-opacity" />
           </Link>
           <p className="text-sm text-slate-400 font-medium">
             © {new Date().getFullYear()} InterviewPhodo · Built for BTech placements across India
